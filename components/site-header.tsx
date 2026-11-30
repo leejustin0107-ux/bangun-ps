@@ -13,7 +13,7 @@ export function SiteHeader({ active }: SiteHeaderProps) {
   return (
     <header className="site-header">
       <a className="brand" href="/" aria-label="Bangun PS beranda" onClick={closeMenu}>
-        <span className="brand-mark">BP</span>
+        <img className="brand-logo-img" src="/logo.jpg" alt="Logo CV PS Bangun Jaya Lestari" />
         <strong>Bangun PS</strong>
       </a>
 
