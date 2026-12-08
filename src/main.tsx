@@ -5,9 +5,11 @@ import CatalogPage from "../app/catalog/page";
 import Home from "../app/page";
 import "../app/globals.css";
 
-const Page = window.location.pathname === "/catalog"
+const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
+
+const Page = pathname === "/catalog"
   ? CatalogPage
-  : window.location.pathname === "/about"
+  : pathname === "/about"
     ? AboutPage
     : Home;
 
