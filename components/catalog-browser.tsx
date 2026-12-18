@@ -26,17 +26,52 @@ function buildProductWhatsAppUrl(product: Product) {
 }
 
 export function CatalogBrowser() {
-  const [filter, setFilter] = useState<(typeof filters)[number]>("Semua");
+  const [filter, setFilter] = useState<(typeof filters)[number]>(() => {
+    if (typeof window === "undefined") return "Semua";
+    const param = new URLSearchParams(window.location.search).get("category");
+    return param && filters.includes(param as (typeof filters)[number])
+      ? (param as (typeof filters)[number])
+      : "Semua";
+  });
   const [query, setQuery] = useState("");
   const [activeProduct, setActiveProduct] = useState<Product | null>(null);
+  const [isClosing, setIsClosing] = useState(false);
+
+  const openModal = (product: Product) => {
+    setIsClosing(false);
+    setActiveProduct(product);
+  };
+
+  const closeModal = () => {
+    if (!activeProduct || isClosing) return;
+    setIsClosing(true);
+    window.setTimeout(() => {
+      setActiveProduct(null);
+      setIsClosing(false);
+    }, 180);
+  };
 
   useEffect(() => {
     if (!activeProduct) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    document.body.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setActiveProduct(null);
+      if (event.key === "Escape") closeModal();
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPaddingRight;
+      window.removeEventListener("keydown", onKeyDown);
+    };
   }, [activeProduct]);
 
   const shownProducts = useMemo(() => {
@@ -64,26 +99,33 @@ export function CatalogBrowser() {
       <div className="brand-strip" aria-label="Merek mitra">
         <div className="brand-strip-head">
           <p>Merek Mitra Pakan &amp; Kesehatan</p>
-          <span>Tersedia pakan unggas dari New Hope, Gold Coin, Leong Hup, serta obat &amp; vitamin Medion.</span>
         </div>
         <div className="brand-grid">
-          {brandPartners.map((partner) => (
-            <button
-              type="button"
-              key={partner.id}
-              className={`brand-card ${filter === partner.category ? "is-highlighted" : ""}`}
-              onClick={() => {
-                setFilter(partner.category);
-                setQuery("");
-              }}
-            >
-              <BrandLogo brand={partner.id} className="brand-logo-svg" />
-              <div className="brand-card-meta">
-                <strong>{partner.role}</strong>
-                <p>{partner.note}</p>
-              </div>
-            </button>
-          ))}
+          {brandPartners.map((partner) => {
+            const count = products.filter((p) => p.brandId === partner.id).length;
+            const isSelected =
+              query.toLocaleLowerCase("id") === partner.name.toLocaleLowerCase("id");
+            return (
+              <button
+                type="button"
+                key={partner.id}
+                className={`brand-card brand-accent-${partner.id} ${
+                  isSelected ? "is-highlighted" : ""
+                }`}
+                onClick={() => {
+                  setFilter("Semua");
+                  setQuery((prev) =>
+                    prev.toLocaleLowerCase("id") === partner.name.toLocaleLowerCase("id")
+                      ? ""
+                      : partner.name,
+                  );
+                }}
+              >
+                <BrandLogo brand={partner.id} className="brand-logo-svg" />
+                <span className="brand-count">{count} produk</span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -126,7 +168,7 @@ export function CatalogBrowser() {
             <ProductCard
               key={product.id}
               product={product}
-              onSelect={setActiveProduct}
+              onSelect={openModal}
             />
           ))}
         </div>
@@ -136,13 +178,16 @@ export function CatalogBrowser() {
 
       {activeProduct && (
         <div
-          className="guide-modal-backdrop"
+          className={`guide-modal-backdrop ${isClosing ? "is-closing" : ""}`}
           role="dialog"
           aria-modal="true"
           aria-labelledby="guide-modal-title"
-          onClick={() => setActiveProduct(null)}
+          onClick={closeModal}
         >
-          <div className="guide-modal" onClick={(event) => event.stopPropagation()}>
+          <div
+            className={`guide-modal ${isClosing ? "is-closing" : ""}`}
+            onClick={(event) => event.stopPropagation()}
+          >
             <div className="guide-modal-header">
               <div>
                 <p className="guide-modal-kicker">
@@ -159,7 +204,7 @@ export function CatalogBrowser() {
                 type="button"
                 className="guide-modal-close"
                 aria-label="Tutup detail"
-                onClick={() => setActiveProduct(null)}
+                onClick={closeModal}
               >
                 <X size={19} />
               </button>
@@ -284,9 +329,6 @@ function ProductCard({
           {product.code ? `${product.code} - ${product.name}` : product.name}
         </h2>
         <div className="product-footer">
-          <span>
-            {product.format} · {product.size}
-          </span>
           <button
             type="button"
             className="guide-trigger"

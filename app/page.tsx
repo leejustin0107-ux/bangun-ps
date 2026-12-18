@@ -1,22 +1,60 @@
-import { ArrowDownRight, ArrowUpRight, MapPin, MessageCircle, Package, Phone, ShieldCheck } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Cat, MapPin, MessageCircle, Package, Phone, ShieldCheck, Wheat } from "lucide-react";
 import { SiteFooter } from "../components/site-footer";
 import { SiteHeader } from "../components/site-header";
 import { Faq } from "../components/faq";
 import { ScrollReveal } from "../components/scroll-reveal";
-import { products, site } from "../lib/mock-data";
+import { site } from "../lib/mock-data";
+
+const homeCategories = [
+  {
+    id: "pakan-unggas",
+    num: "01",
+    icon: Package,
+    accent: "clay" as const,
+    title: "Pakan Unggas & Ternak",
+    meta: "New Hope, Gold Coin, Leong Hup · 50 kg / eceran",
+    href: "/catalog?category=Pakan%20Unggas",
+  },
+  {
+    id: "obat-vitamin",
+    num: "02",
+    icon: ShieldCheck,
+    accent: "sage" as const,
+    title: "Obat & Vitamin",
+    meta: "Vitamin harian, pemacu telur & antibiotik Medion",
+    href: "/catalog?category=Obat%20%26%20Vitamin",
+  },
+  {
+    id: "bahan-pakan",
+    num: "03",
+    icon: Wheat,
+    accent: "sage" as const,
+    title: "Bahan Pakan",
+    meta: "Jagung bulat, giling, menir & dedak jagung",
+    href: "/catalog?category=Bahan%20Pakan",
+  },
+  {
+    id: "kucing",
+    num: "04",
+    icon: Cat,
+    accent: "clay" as const,
+    title: "Kebutuhan Kucing",
+    meta: "Pakan kering, pakan basah Lumina & pasir kucing",
+    href: "/catalog?category=Kucing",
+  },
+];
 
 export default function Home() {
   return (
     <main>
       <ScrollReveal />
+      <SiteHeader active="home" />
       <section className="hero-shell">
         <div className="hero-grid" aria-hidden="true" />
-        <SiteHeader active="home" />
         <div className="hero-content page-width">
           <div className="hero-copy reveal-up">
-            <p>Poultry Shop · Kisaran, Asahan</p>
             <h1>Bekal untuk<br /><em>terus tumbuh.</em></h1>
-            <span>Pakan pabrikan resmi, bibit DOC, obat &amp; vitamin Medion, hingga bahan baku jagung dan dedak dalam satu tempat.</span>
+            <span>Pakan pabrikan resmi, bibit DOC, obat dan vitamin hewan ternak, hingga bahan baku jagung dan pakan hewan peliharaan dalam satu tempat.</span>
             <div className="hero-actions">
               <a className="button button-clay" href="/catalog">Lihat katalog <ArrowDownRight size={18} /></a>
               <a className="text-link" href={site.whatsappUrl} target="_blank" rel="noreferrer">Chat WhatsApp <ArrowUpRight size={17} /></a>
@@ -38,29 +76,52 @@ export default function Home() {
 
       <section className="product-showcase page-width" id="products" aria-label="Produk unggulan" data-reveal>
         <div className="showcase-copy">
-          <h2>Stok harian<br />untuk kandang.</h2>
+          <h2>Keperluan harian<br />untuk kandang.</h2>
           <a className="text-link dark-link" href="/catalog">Lihat semua produk <ArrowUpRight size={17} /></a>
         </div>
         <div className="home-product-grid">
-          {["ayam-doc", "new-hope-b11k", "medion-vita-chick", "jagung-bulat"]
-            .map((id) => products.find((item) => item.id === id))
-            .filter((item): item is NonNullable<typeof item> => Boolean(item))
-            .map((product) => (
-              <a href="/catalog" className="home-product-card" key={product.id} data-reveal>
-                <span className={`home-product-mark tone-${product.tone}`} aria-hidden="true" />
-                <p>{product.brand ?? product.category}</p>
-                <h3>{product.code ? `${product.code} ${product.name}` : product.name}</h3>
-                <small>{product.format} · {product.size}</small>
+          {homeCategories.map((item) => {
+            const Icon = item.icon;
+            return (
+              <a
+                href={item.href}
+                className={`home-product-card accent-${item.accent}`}
+                key={item.id}
+              >
+                <span className="home-card-arc" aria-hidden="true" />
+                <div className="home-card-top">
+                  <span className="home-card-icon" aria-hidden="true">
+                    <Icon size={17} />
+                  </span>
+                  <span className="home-card-num">{item.num}</span>
+                  <ArrowUpRight className="home-card-arrow" size={16} aria-hidden="true" />
+                </div>
+                <h3>{item.title}</h3>
+                <small>{item.meta}</small>
               </a>
-            ))}
+            );
+          })}
         </div>
       </section>
 
       <section className="journey-section page-width" data-reveal>
-        <div className="journey-visual" aria-hidden="true">
-          <span className="journey-disc disc-a" />
-          <span className="journey-disc disc-b" />
-          <span className="journey-line" />
+        <div className="journey-visual journey-split">
+          <figure className="journey-panel">
+            <img
+              src="/Chicken 1.jpeg"
+              alt="Bibit anak ayam DOC"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <figure className="journey-panel">
+            <img
+              src="/Chicken 2.jpeg"
+              alt="Ayam broiler dewasa siap panen"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </div>
         <div className="journey-copy">
           <h2>Dari bibit hingga masa panen.</h2>
@@ -69,11 +130,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="service-band" data-reveal="scale">
-        <div className="page-width service-grid">
-          <a className="service-card" href="/catalog"><span className="service-icon"><Package size={19} /></span><span>Eceran &amp; karungan</span><ArrowUpRight size={17} /></a>
-          <a className="service-card" href="/catalog#vaksinasi"><span className="service-icon"><ShieldCheck size={19} /></span><span>Panduan vaksinasi</span><ArrowUpRight size={17} /></a>
-          <a className="service-card" href={site.whatsappUrl} target="_blank" rel="noreferrer"><span className="service-icon"><MessageCircle size={19} /></span><span>Tanya stok via WA</span><ArrowUpRight size={17} /></a>
+      <section className="trust-band" aria-label="Pengalaman dan kepercayaan" data-reveal="scale">
+        <div className="page-width trust-inner">
+          <div className="trust-copy">
+            <p className="trust-kicker">30+ Years of Trust</p>
+            <h2>Tumbuh bersama peternak, melayani dengan kepercayaan.</h2>
+          </div>
+          <dl className="trust-stats">
+            <div>
+              <dt>30+</dt>
+              <dd>Tahun melayani peternak di Kisaran &amp; Asahan</dd>
+            </div>
+            <div>
+              <dt>4</dt>
+              <dd>Merek pabrikan resmi untuk pakan &amp; kesehatan</dd>
+            </div>
+            <div>
+              <dt>6 Hari</dt>
+              <dd>Buka Senin - Sabtu, 08.00 - 17.00 WIB</dd>
+            </div>
+          </dl>
         </div>
       </section>
 

@@ -1,10 +1,10 @@
 import type { BrandId } from "../components/brand-logos";
 
 export type ProductCategory =
-  | "DOC"
   | "Pakan Unggas"
   | "Obat & Vitamin"
   | "Bahan Pakan"
+  | "Kucing"
   | "Pakan Lainnya";
 
 export type UsageGuide = {
@@ -65,21 +65,21 @@ export const brandPartners: BrandPartner[] = [
     id: "new-hope",
     name: "New Hope",
     role: "Pakan Unggas",
-    note: "Tersedia seri B11K, B12K, L83-S, D93, dan P100.",
+    note: "Tersedia seri BPS, B11K, B12K, L83-S, D93, dan P100.",
     category: "Pakan Unggas",
   },
   {
     id: "gold-coin",
     name: "Gold Coin",
     role: "Pakan Unggas",
-    note: "Pilihan pakan ayam pedaging & petelur berkualitas.",
+    note: "Tersedia seri 201M, 201BC, 202BC, 415P, dan 214C.",
     category: "Pakan Unggas",
   },
   {
     id: "leong-hup",
     name: "Leong Hup",
-    role: "Pakan Unggas",
-    note: "Rangkaian pakan unggas untuk kebutuhan harian peternak.",
+    role: "Pakan Ternak",
+    note: "Tersedia seri 8202 Royal, 8203 Royal, 9304, 9905, 8214, dan 7706.",
     category: "Pakan Unggas",
   },
   {
@@ -92,35 +92,36 @@ export const brandPartners: BrandPartner[] = [
 ];
 
 export const productCategories: ProductCategory[] = [
-  "DOC",
   "Pakan Unggas",
   "Obat & Vitamin",
   "Bahan Pakan",
+  "Kucing",
   "Pakan Lainnya",
 ];
 
 export const products: Product[] = [
-  // DOC
+  // Pakan Unggas - New Hope
   {
-    id: "ayam-doc",
-    name: "Ayam DOC",
-    category: "DOC",
-    format: "Bibit Day Old Chick",
-    size: "Per boks / pesanan",
-    badge: "Bibit Unggas",
-    image: "/products/ayam-doc.jpg",
+    id: "new-hope-bps",
+    name: "Pakan Broiler Pre-Starter",
+    code: "BPS",
+    brand: "New Hope",
+    brandId: "new-hope",
+    category: "Pakan Unggas",
+    format: "Crumble halus · Pre-Starter",
+    size: "Karung 50 kg / eceran",
+    badge: "Pre-Starter",
+    image: "/products/new-hope-bps.jpg?v=8",
     imageFit: "cover",
     description:
-      "Bibit anak ayam umur sehari (DOC) pilihan untuk kebutuhan budidaya ayam potong, petelur, maupun ayam kampung.",
+      "Pakan komplit fase pre-starter (usia 1-10 hari) untuk anak ayam broiler guna mendukung perkembangan organ vital, pencernaan, dan daya tahan tubuh sejak hari pertama.",
     highlights: [
-      "Tersedia untuk ayam broiler, petelur, dan kampung/buras.",
-      "Pengadaan mengikuti jadwal masuk bibit (hatchery).",
-      "Hubungi toko lewat WhatsApp terlebih dahulu untuk konfirmasi jadwal dan jumlah boks.",
+      "Diformulasikan khusus untuk anak ayam pedaging usia 1-10 hari.",
+      "Butiran crumble halus yang mudah dicerna sistem pencernaan DOC.",
+      "Membantu keseragaman pertumbuhan dan daya hidup (livability) di awal pemeliharaan.",
     ],
     tone: "clay",
   },
-
-  // Pakan Unggas - New Hope (plus Gold Coin & Leong Hup availability)
   {
     id: "new-hope-b11k",
     name: "Pakan Ayam Potong & Buras",
@@ -131,7 +132,7 @@ export const products: Product[] = [
     format: "Crumble · Starter",
     size: "Karung 50 kg / eceran",
     badge: "Starter",
-    image: "/products/new-hope-b11k.jpg",
+    image: "/products/new-hope-b11k.jpg?v=8",
     imageFit: "cover",
     description:
       "Pakan fase awal (starter) untuk ayam potong (broiler) dan ayam buras guna mendukung pertumbuhan cepat di minggu-minggu pertama.",
@@ -152,7 +153,7 @@ export const products: Product[] = [
     format: "Pelet · Grower",
     size: "Karung 50 kg / eceran",
     badge: "Pembesaran",
-    image: "/products/new-hope-b12k.jpg",
+    image: "/products/new-hope-b12k.jpg?v=8",
     imageFit: "cover",
     description:
       "Pakan fase lanjutan (grower/pembesaran) untuk ayam potong dan ayam buras agar bobot badan terbentuk optimal dan seragam.",
@@ -173,7 +174,7 @@ export const products: Product[] = [
     format: "Komplit · Layer",
     size: "Karung 50 kg / eceran",
     badge: "Petelur",
-    image: "/products/new-hope-l83s.jpg",
+    image: "/products/new-hope-l83s.jpg?v=8",
     imageFit: "cover",
     description:
       "Pakan komplit ayam petelur masa produksi dengan nutrisi seimbang untuk menjaga kestabilan produksi telur dan kualitas cangkang.",
@@ -194,7 +195,7 @@ export const products: Product[] = [
     format: "Pelet · Duck Layer",
     size: "Karung 50 kg / eceran",
     badge: "Bebek",
-    image: "/products/new-hope-d93.jpg",
+    image: "/products/new-hope-d93.jpg?v=8",
     imageFit: "cover",
     description:
       "Pakan komplit khusus bebek/itik petelur usia produksi (>18 minggu) untuk mendukung kuantitas dan kualitas telur harian.",
@@ -215,7 +216,7 @@ export const products: Product[] = [
     format: "Butiran halus · Quail",
     size: "Karung 50 kg / eceran",
     badge: "Puyuh",
-    image: "/products/new-hope-p100.jpg",
+    image: "/products/new-hope-p100.jpg?v=8",
     imageFit: "cover",
     description:
       "Pakan khusus burung puyuh petelur dengan protein tinggi dan kalsium terukur untuk mengoptimalkan produktivitas telur.",
@@ -225,6 +226,220 @@ export const products: Product[] = [
       "Tersedia karung utuh 50 kg maupun eceran.",
     ],
     tone: "sage",
+  },
+
+  // Pakan Unggas - Gold Coin
+  {
+    id: "gold-coin-201m",
+    name: "Pakan Ayam Broiler Starter",
+    code: "201M",
+    brand: "Gold Coin",
+    brandId: "gold-coin",
+    category: "Pakan Unggas",
+    format: "Mash / Halus · Starter",
+    size: "Karung 50 kg / eceran",
+    badge: "Starter",
+    image: "/products/gold-coin-201m.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan pemula berbentuk halus (mash) dari Gold Coin untuk anak ayam pedaging pada minggu-minggu awal guna memacu pertumbuhan otot dan keaktifan gerak.",
+    highlights: [
+      "Cocok untuk fase awal anak ayam broiler (maupun anak puyuh).",
+      "Tekstur halus mudah dikonsumsi dan dicerna anak unggas.",
+      "Tersedia karung 50 kg maupun pembelian eceran di toko.",
+    ],
+    tone: "clay",
+  },
+  {
+    id: "gold-coin-201bc",
+    name: "Pakan Ayam Broiler Starter",
+    code: "201BC",
+    brand: "Gold Coin",
+    brandId: "gold-coin",
+    category: "Pakan Unggas",
+    format: "Crumble · Starter",
+    size: "Karung 50 kg / eceran",
+    badge: "Starter",
+    image: "/products/gold-coin-201bc.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan komplit ayam pedaging fase starter bentuk crumble dengan protein dan asam amino seimbang untuk mengoptimalkan pertumbuhan bobot harian dan kerangka.",
+    highlights: [
+      "Direkomendasikan untuk ayam broiler fase starter (usia 1-21 hari).",
+      "Kandungan protein dan mineral mendukung pembentukan kerangka kokoh.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "sage",
+  },
+  {
+    id: "gold-coin-202bc",
+    name: "Pakan Ayam Broiler Grower",
+    code: "202BC",
+    brand: "Gold Coin",
+    brandId: "gold-coin",
+    category: "Pakan Unggas",
+    format: "Crumble · Grower",
+    size: "Karung 50 kg / eceran",
+    badge: "Pembesaran",
+    image: "/products/gold-coin-202bc.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan komplit lanjutan fase grower/pembesaran untuk ayam broiler guna menjaga efisiensi konversi pakan dan memaksimalkan pembentukan daging menjelang panen.",
+    highlights: [
+      "Diberikan sebagai pakan lanjutan setelah fase starter (201BC).",
+      "Mendukung pertambahan bobot badan optimal dan merata.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "paper",
+  },
+  {
+    id: "gold-coin-415p",
+    name: "Pakan Bebek Petelur",
+    code: "415P",
+    brand: "Gold Coin",
+    brandId: "gold-coin",
+    category: "Pakan Unggas",
+    format: "Pelet · Duck Layer",
+    size: "Karung 50 kg / eceran",
+    badge: "Bebek",
+    image: "/products/gold-coin-415p.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan komplit khusus itik/bebek petelur pada masa bertelur dengan kandungan kalsium, fosfor, dan energi seimbang untuk mendongkrak produksi dan kualitas cangkang.",
+    highlights: [
+      "Diformulasikan khusus untuk bebek/itik petelur usia produksi.",
+      "Bentuk pelet membantu mengurangi pakan terbuang.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "ink",
+  },
+  {
+    id: "gold-coin-214c",
+    name: "Pakan Unggas Grower",
+    code: "214C",
+    brand: "Gold Coin",
+    brandId: "gold-coin",
+    category: "Pakan Unggas",
+    format: "Crumble · Grower",
+    size: "Karung 50 kg / eceran",
+    badge: "Pembesaran",
+    image: "/products/gold-coin-214c.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan komplit fase pembesaran dari Gold Coin untuk ayam pedaging maupun ayam buras agar struktur daging dan bobot ternak berkembang maksimal.",
+    highlights: [
+      "Mendukung masa pertumbuhan dan penggemukan unggas.",
+      "Nutrisi seimbang untuk pemeliharaan harian.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "sage",
+  },
+
+  // Pakan Unggas - Leong Hup
+  {
+    id: "leong-hup-8202-royal",
+    name: "Pakan Ayam Broiler Starter",
+    code: "8202 Royal",
+    brand: "Leong Hup",
+    brandId: "leong-hup",
+    category: "Pakan Unggas",
+    format: "Crumble · Starter",
+    size: "Karung 50 kg / eceran",
+    badge: "Starter",
+    image: "/products/leong-hup-8202-royal.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan fase starter seri Royal dari Leong Hup (Malindo) untuk anak ayam broiler usia 0-21 hari dengan protein tinggi guna mendukung pertumbuhan awal optimal.",
+    highlights: [
+      "Cocok untuk anak ayam broiler fase awal (0-21 hari).",
+      "Tekstur crumble seragam dan mudah dicerna.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "clay",
+  },
+  {
+    id: "leong-hup-8203-royal",
+    name: "Pakan Ayam Broiler Grower",
+    code: "8203 Royal",
+    brand: "Leong Hup",
+    brandId: "leong-hup",
+    category: "Pakan Unggas",
+    format: "Pelet · Grower",
+    size: "Karung 50 kg / eceran",
+    badge: "Pembesaran",
+    image: "/products/leong-hup-8203-royal.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan fase grower/pembesaran seri Royal dari Leong Hup untuk ayam pedaging setelah fase starter hingga menjelang masa panen.",
+    highlights: [
+      "Lanjutan dari 8202 Royal untuk fase pembesaran broiler.",
+      "Membantu efisiensi pakan dan bobot panen optimal.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "sage",
+  },
+  {
+    id: "leong-hup-9905",
+    name: "Pakan Bebek Petelur",
+    code: "9905",
+    brand: "Leong Hup",
+    brandId: "leong-hup",
+    category: "Pakan Unggas",
+    format: "Pelet · Duck Layer",
+    size: "Karung 50 kg / eceran",
+    badge: "Bebek",
+    image: "/products/leong-hup-9905.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan komplit khusus bebek/itik petelur pada masa produksi dari Leong Hup untuk menjaga kestabilan jumlah dan mutu telur harian.",
+    highlights: [
+      "Diformulasikan untuk itik petelur masa bertelur.",
+      "Mendukung kualitas isi dan kekuatan kerabang telur.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "ink",
+  },
+  {
+    id: "leong-hup-8214",
+    name: "Pakan Ayam Buras",
+    code: "8214",
+    brand: "Leong Hup",
+    brandId: "leong-hup",
+    category: "Pakan Unggas",
+    format: "Crumble · Buras",
+    size: "Karung 50 kg / eceran",
+    badge: "Buras",
+    image: "/products/leong-hup-8214.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan komplit bentuk crumble untuk ayam buras/kampung (KUB, kampung asli) guna mendukung pertumbuhan dan produktivitas harian.",
+    highlights: [
+      "Dirancang khusus untuk kebutuhan nutrisi ayam kampung/buras.",
+      "Bentuk crumble praktis untuk pemberian harian.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "paper",
+  },
+  {
+    id: "leong-hup-7706",
+    name: "Pakan Komplit Unggas",
+    code: "7706",
+    brand: "Leong Hup",
+    brandId: "leong-hup",
+    category: "Pakan Unggas",
+    format: "Komplit · Harian",
+    size: "Karung 50 kg / eceran",
+    badge: "Komplit",
+    image: "/products/leong-hup-7706.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan komplit harian dari Leong Hup untuk menunjang kebutuhan nutrisi dan pertumbuhan ternak unggas secara konsisten.",
+    highlights: [
+      "Pakan komplit pabrikan resmi dari Leong Hup.",
+      "Praktis diberikan langsung tanpa perlu banyak campuran tambahan.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "clay",
   },
 
   // Obat & Vitamin - Medion
@@ -435,7 +650,7 @@ export const products: Product[] = [
     category: "Bahan Pakan",
     format: "Pipil utuh",
     size: "Eceran / karung",
-    image: "/products/jagung-bulat.jpg",
+    image: "/products/jagung-bulat.jpg?v=8",
     imageFit: "cover",
     description:
       "Jagung pipil utuh pilihan untuk pakan langsung unggas dewasa maupun bahan baku campuran ransum sendiri.",
@@ -452,7 +667,7 @@ export const products: Product[] = [
     category: "Bahan Pakan",
     format: "Giling halus / sedang",
     size: "Eceran / karung",
-    image: "/products/jagung-giling.jpg",
+    image: "/products/jagung-giling.jpg?v=8",
     imageFit: "cover",
     description:
       "Jagung giling siap campur sebagai sumber energi utama untuk ransum ayam, bebek, dan ternak lainnya.",
@@ -469,7 +684,7 @@ export const products: Product[] = [
     category: "Bahan Pakan",
     format: "Pecahan halus",
     size: "Eceran / karung",
-    image: "/products/jagung-menir.jpg",
+    image: "/products/jagung-menir.jpg?v=8",
     imageFit: "cover",
     description:
       "Pecahan jagung berukuran kecil (menir) yang mudah dicerna oleh anak ayam, puyuh, dan burung.",
@@ -481,31 +696,225 @@ export const products: Product[] = [
     tone: "sage",
   },
   {
-    id: "dedak-padi",
-    name: "Dedak",
+    id: "dedak-jagung",
+    name: "Dedak Jagung",
     category: "Bahan Pakan",
-    format: "Dedak halus",
+    format: "Dedak jagung halus",
     size: "Eceran / karung",
-    image: "/products/dedak-padi.jpg",
+    image: "/products/dedak-jagung.jpg?v=8",
     imageFit: "cover",
     description:
-      "Dedak padi halus sebagai bahan campuran pakan ekonomis untuk ayam kampung, bebek, dan ternak rumahan.",
+      "Dedak jagung halus berwarna kuning cerah sebagai bahan campuran pakan kaya energi untuk ayam, bebek, dan ternak lainnya.",
     highlights: [
-      "Tekstur halus dan segar untuk campuran ransum harian.",
-      "Sering dipadukan dengan jagung giling atau pakan pabrikan.",
+      "Berasal dari hasil penggilingan jagung, bertekstur halus dan segar.",
+      "Mudah dicampur dengan jagung giling maupun pakan konsentrat pabrikan.",
       "Tersedia pembelian eceran maupun per karung.",
     ],
     tone: "ink",
   },
 
+  // Kucing (Pakan Kering, Pakan Basah & Pasir Kucing)
+  {
+    id: "cat-bolt",
+    name: "Bolt Cat Food",
+    brand: "Bolt",
+    category: "Kucing",
+    format: "Dry food (Tuna / Salmon)",
+    size: "Kemasan 800 g / eceran",
+    badge: "Dry Food",
+    image: "/products/cat-bolt.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan kucing kering populer dengan rasa ikan tuna dan salmon, diperkaya taurin, vitamin, dan mineral untuk kesehatan bulu, penglihatan, serta saluran kemih (FLUTD).",
+    highlights: [
+      "Tersedia varian adult dan kitten (rasa tuna & salmon).",
+      "Membantu menjaga kesehatan kulit, kilau bulu, dan saluran kemih.",
+      "Tersedia kemasan pabrik maupun eceran di toko.",
+    ],
+    tone: "clay",
+  },
+  {
+    id: "cat-choize",
+    name: "Cat Choize",
+    brand: "Cat Choize",
+    category: "Kucing",
+    format: "Dry food (Adult & Kitten)",
+    size: "Kemasan 800 g / 1 kg",
+    badge: "Dry Food",
+    image: "/products/cat-choize.webp",
+    imageFit: "contain",
+    description:
+      "Makanan kucing nutrisi lengkap untuk kucing dewasa dan kitten guna mendukung kesehatan gigi, fungsi pencernaan, kulit, bulu, serta penglihatan.",
+    highlights: [
+      "Tersedia berbagai varian rasa (Tuna, Salmon, Kitten) sesuai usia kucing.",
+      "Kibble renyah membantu mengurangi penumpukan plak gigi.",
+      "Nutrisi seimbang untuk konsumsi harian.",
+    ],
+    tone: "sage",
+  },
+  {
+    id: "cat-excel",
+    name: "Excel Cat Food",
+    brand: "Excel",
+    category: "Kucing",
+    format: "Dry food (Tuna / Ayam)",
+    size: "Kemasan 500 g",
+    badge: "Dry Food",
+    image: "/products/cat-excel.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan kucing kaya protein dari ikan dan ayam dengan omega, taurin, kalsium, dan fosfor untuk memperkuat tulang, gigi, imunitas, serta melebatkan bulu.",
+    highlights: [
+      "Tersedia pilihan rasa tuna, ayam, dan varian mother & kitten.",
+      "Diperkaya omega dan taurin untuk kesehatan kulit dan mata.",
+      "Kemasan praktis 500 g dengan berbagai varian warna kemasan.",
+    ],
+    tone: "paper",
+  },
+  {
+    id: "cat-crunchz",
+    name: "Crunchz Cat Food",
+    brand: "Crunchz",
+    category: "Kucing",
+    format: "Dry food (Crunchy Kibble)",
+    size: "Kemasan 500 g",
+    badge: "Dry Food",
+    image: "/products/cat-crunchz.png",
+    imageFit: "contain",
+    description:
+      "Pakan kucing berkibble renyah dengan aroma ikan tuna yang menggugah selera makan, diformulasikan dengan nutrisi seimbang untuk energi harian.",
+    highlights: [
+      "Tekstur kibble renyah (crunchy) yang disukai kucing dewasa.",
+      "Aroma ikan kuat untuk membantu meningkatkan nafsu makan.",
+      "Pilihan ekonomis dengan nutrisi harian lengkap.",
+    ],
+    tone: "ink",
+  },
+  {
+    id: "cat-malco",
+    name: "Malco Cat Food",
+    brand: "Malco",
+    category: "Kucing",
+    format: "Dry food (Tuna)",
+    size: "Kemasan 500 g",
+    badge: "Dry Food",
+    image: "/products/cat-malco.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan kucing kering rasa tuna dengan protein dan vitamin seimbang untuk membantu menjaga pencernaan, tulang kuat, dan kesehatan bulu harian.",
+    highlights: [
+      "Kibble renyah rasa ikan tuna favorit kucing.",
+      "Membantu menjaga kotoran tetap padat dan tidak mudah bau.",
+      "Tersedia kemasan harian di toko.",
+    ],
+    tone: "sage",
+  },
+  {
+    id: "cat-wolly",
+    name: "Wolly+ Cat Food",
+    brand: "Wolly",
+    category: "Kucing",
+    format: "Dry food (Tuna)",
+    size: "Kemasan 800 g",
+    badge: "Dry Food",
+    image: "/products/cat-wolly.jpg?v=8",
+    imageFit: "contain",
+    description:
+      "Pakan kucing kering Wolly+ untuk kucing dewasa dengan rasa ikan tuna, diformulasikan untuk mendukung kesehatan saluran kemih, gigi, penglihatan, dan bulu.",
+    highlights: [
+      "Untuk kucing dewasa (1+ tahun) dengan rasa ikan tuna.",
+      "Membantu kesehatan saluran kemih, tulang, gigi, dan kulit.",
+      "Tersedia kemasan 800 g di toko.",
+    ],
+    tone: "clay",
+  },
+  {
+    id: "cat-furlove",
+    name: "Furlove Cat Food",
+    brand: "Furlove",
+    category: "Kucing",
+    format: "Dry food (Tuna / Salmon)",
+    size: "Kemasan 800 g",
+    badge: "Dry Food",
+    image: "/products/cat-furlove.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan kucing Furlove dengan beragam pilihan rasa favorit untuk menunjang nafsu makan, energi harian, dan kelembutan bulu kucing peliharaan.",
+    highlights: [
+      "Tersedia berbagai varian rasa (Tuna, Salmon, dan varian harian).",
+      "Nutrisi seimbang untuk menjaga kesehatan bulu dan pencernaan.",
+      "Tersedia kemasan siap pakai di toko.",
+    ],
+    tone: "paper",
+  },
+  {
+    id: "cat-lumina-wet",
+    name: "Lumina Pakan Basah",
+    brand: "Lumina",
+    category: "Kucing",
+    format: "Wet food (Kaleng 400 g & Pouch)",
+    size: "Kaleng / pouch",
+    badge: "Wet Food",
+    image: "/products/cat-lumina-wet.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Makanan basah kucing Lumina dengan tekstur lembut dan aroma ikan segar untuk membantu asupan cairan harian serta meningkatkan nafsu makan kucing.",
+    highlights: [
+      "Tersedia kemasan kaleng 400 g dan pouch praktis.",
+      "Kadar air tinggi membantu menjaga kesehatan ginjal dan saluran kemih.",
+      "Cocok diberikan langsung atau dicampur dengan dry food.",
+    ],
+    tone: "ink",
+  },
+  {
+    id: "cat-pasir-lumina",
+    name: "Pasir Kucing (Lumina & SunFeed)",
+    brand: "Lumina / SunFeed",
+    category: "Kucing",
+    format: "Pasir Gumpal Bentonite Wangi",
+    size: "Karung 25 L / kemasan 5 L",
+    badge: "Pasir Kucing",
+    image: "/products/cat-pasir-lumina.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pasir kucing gumpal berbahan bentonite alami (Lumina Pet 25L dan SunFeed) yang cepat menyerap cairan, minim debu, dan mengunci bau tidak sedap.",
+    highlights: [
+      "Pilihan aroma wangi: Coffee, Apple, Lemon, dan Lavender.",
+      "Cepat menggumpal sehingga mudah disekop dan dibersihkan.",
+      "Tersedia ukuran besar 25 L (Lumina) maupun kemasan praktis (SunFeed).",
+    ],
+    tone: "sage",
+  },
+
   // Pakan Lainnya
+  {
+    id: "leong-hup-9304",
+    name: "Pakan Babi Finisher",
+    code: "9304",
+    brand: "Leong Hup",
+    brandId: "leong-hup",
+    category: "Pakan Lainnya",
+    format: "Pelet · Finisher",
+    size: "Karung 50 kg / eceran",
+    badge: "Finisher",
+    image: "/products/leong-hup-9304.jpg?v=8",
+    imageFit: "cover",
+    description:
+      "Pakan komplit ternak babi fase finisher (penggemukan akhir) dari Leong Hup untuk mendukung pertambahan bobot badan optimal menjelang panen.",
+    highlights: [
+      "Diformulasikan untuk fase pembesaran akhir / penggemukan.",
+      "Nutrisi energi dan protein terukur untuk efisiensi pakan.",
+      "Tersedia karung 50 kg maupun eceran.",
+    ],
+    tone: "clay",
+  },
   {
     id: "pakan-ikan",
     name: "Pakan Ikan",
     category: "Pakan Lainnya",
     format: "Pelet apung & tenggelam",
     size: "Eceran / sak",
-    image: "/products/pakan-ikan.jpg",
+    image: "/products/pakan-ikan.jpg?v=8",
     imageFit: "cover",
     description:
       "Pilihan pelet nutrisi seimbang untuk budidaya ikan air tawar seperti lele, nila, gurame, dan ikan mas.",
@@ -517,30 +926,12 @@ export const products: Product[] = [
     tone: "sage",
   },
   {
-    id: "pakan-kucing",
-    name: "Pakan Kucing",
-    category: "Pakan Lainnya",
-    format: "Dry food (Kibble)",
-    size: "Kemasan display / eceran",
-    badge: "Display",
-    image: "/products/pakan-kucing.jpg",
-    imageFit: "cover",
-    description:
-      "Contoh display pakan kucing kering harian dengan nutrisi seimbang untuk menjaga kesehatan bulu dan pencernaan kucing.",
-    highlights: [
-      "Tersedia pilihan kibble kering untuk konsumsi harian kucing.",
-      "Cocok untuk kucing rumahan dewasa maupun anak kucing.",
-      "Tanyakan varian dan kemasan yang tersedia langsung ke toko.",
-    ],
-    tone: "clay",
-  },
-  {
     id: "pakan-burung",
     name: "Pakan Burung",
     category: "Pakan Lainnya",
     format: "Voer & biji-bijian",
     size: "Kemasan harian",
-    image: "/products/pakan-burung.jpg",
+    image: "/products/pakan-burung.jpg?v=8",
     imageFit: "cover",
     description:
       "Aneka pakan voer dan campuran biji-bijian untuk kebutuhan harian burung kicau maupun burung peliharaan.",
@@ -557,7 +948,7 @@ export const products: Product[] = [
     category: "Pakan Lainnya",
     format: "Konsentrat ternak",
     size: "Sak / pesanan",
-    image: "/products/pakan-lembu.jpg",
+    image: "/products/pakan-lembu.jpg?v=8",
     imageFit: "cover",
     description:
       "Pakan konsentrat pendamping hijauan untuk mendukung penggemukan dan kesehatan lembu/sapi.",

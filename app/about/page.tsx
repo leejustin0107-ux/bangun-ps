@@ -1,6 +1,6 @@
 import {
-  ArrowLeft,
   ArrowUpRight,
+  Cat,
   Clock,
   MapPin,
   MessageCircle,
@@ -19,20 +19,26 @@ const storePillars = [
   {
     num: "01",
     icon: Package,
-    title: "Bibit DOC & Pakan Pabrikan",
-    body: "Menyediakan Ayam DOC serta pakan unggas dari New Hope (B11K, B12K, L83-S, D93, P100), Gold Coin, dan Leong Hup untuk ayam potong, buras, petelur, bebek, hingga puyuh.",
+    title: "Pakan Pabrikan",
+    body: "New Hope, Gold Coin, dan Leong Hup untuk unggas & ternak, karungan maupun eceran.",
   },
   {
     num: "02",
     icon: ShieldCheck,
-    title: "Obat & Vitamin Medion",
-    body: "Tersedia suplemen rutin (Vita Chick, Neobro), pemacu telur (Egg Stimulant, Turbo, Puyuh Medi Egg), hingga antibiotik unggas (Therapy, Trimezyn, Koleridin) lengkap dengan panduan pemakaian.",
+    title: "Obat & Vitamin",
+    body: "Rangkaian vitamin harian, pemacu telur, dan antibiotik resmi Medion.",
   },
   {
     num: "03",
     icon: Wheat,
-    title: "Bahan Ransum & Pakan Lainnya",
-    body: "Jagung bulat, giling, menir, dan dedak untuk racikan pakan harian, ditambah pakan ikan, burung, lembu, dan pakan kucing. Dapat dibeli per karung maupun eceran.",
+    title: "Bahan & Pakan Lain",
+    body: "Jagung bulat, giling, menir, dedak jagung, serta pakan ikan, burung, dan lembu.",
+  },
+  {
+    num: "04",
+    icon: Cat,
+    title: "Kebutuhan Kucing",
+    body: "Pakan kering berbagai merek, pakan basah Lumina, dan pasir kucing bentonite.",
   },
 ];
 
@@ -43,9 +49,6 @@ export default function AboutPage() {
       <SiteHeader active="about" />
 
       <section className="about-hero page-width" data-reveal>
-        <a className="back-link" href="/">
-          <ArrowLeft size={16} /> Beranda
-        </a>
         <h1>
           Toko pakan &amp; sapronak
           <br />
@@ -63,16 +66,11 @@ export default function AboutPage() {
           />
         </div>
         <div className="about-story">
-          <p className="about-kicker">Tentang Bangun PS</p>
+          <p className="about-kicker">Visi &amp; Misi</p>
           <p>
-            Bangun PS melayani peternak unggas, pembudidaya ikan, hingga pemilik
-            hewan peliharaan di Kisaran dan Kabupaten Asahan dengan stok pakan
-            pabrikan serta obat resmi.
-          </p>
-          <p>
-            Mulai dari bibit DOC, pakan New Hope, Gold Coin, dan Leong Hup,
-            rangkaian vitamin dan antibiotik Medion, hingga jagung dan dedak,
-            semua tersedia untuk pembelian karungan maupun eceran.
+            Menjadi mitra terpercaya bagi para peternak dengan menyediakan
+            produk dan solusi peternakan berkualitas untuk mendukung usaha
+            peternakan yang maju, produktif, dan berkelanjutan.
           </p>
 
           <dl className="about-facts">
@@ -189,6 +187,19 @@ export default function AboutPage() {
             <Phone size={15} /> {site.phone}
           </a>
         </div>
+      </section>
+
+      <section className="about-tagline page-width" aria-label="Tagline Bangun PS" data-reveal>
+        <span className="tagline-badge">30+ Years of Trust</span>
+        <h2>
+          Tumbuh Bersama Peternak,
+          <br />
+          Melayani dengan Kepercayaan.
+        </h2>
+        <p>
+          Lebih dari 30 tahun menjadi bagian dari perjalanan dan perkembangan
+          usaha peternakan.
+        </p>
       </section>
 
       <SiteFooter />
